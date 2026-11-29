@@ -323,7 +323,7 @@
       { title: "Townie", artist: "Mitski", cover: "img/cover-4-townie.webp", src: "music/04-townie.m4a" },
       { title: "Know Who You Are at Every Age", artist: "Cocteau Twins", cover: "img/cover-5-cocteau.webp", src: "music/05-know-who-you-are-at-every-age.m4a" },
     ];
-    const CLIP = 20;
+    const CLIP = 10;
     const audio = $("#audio"), music = $("#music"), stage = $("#stage"), disc = $("#disc");
     const title = $("#trackTitle"), artist = $("#trackArtist"), state = $("#nowState");
     const playBtn = $("#playBtn"), seek = $("#seek"), tNow = $("#tNow"), spot = $("#spotifyBtn");
@@ -338,9 +338,10 @@
       title.textContent = t.title; artist.textContent = t.artist;
       spot.href = "https://open.spotify.com/search/" + encodeURIComponent(t.title.replace("’", "'") + " " + t.artist);
       spot.setAttribute("aria-label", `Add ${t.title} to Spotify`);
+      disc.setAttribute("aria-label", `${t.title} by ${t.artist}. Skip to next song`);
       others().forEach((ti, n) => {
         fans[n].src = TRACKS[ti].cover; fans[n].dataset.track = ti;
-        fans[n].alt = `${TRACKS[ti].title} by ${TRACKS[ti].artist}. Play`;
+        fans[n].alt = `${TRACKS[ti].title} by ${TRACKS[ti].artist}. Skip to next song`;
       });
     };
     const swapDisc = () => {
@@ -374,11 +375,12 @@
       if (audio.currentTime > 2) { audio.currentTime = 0; if (!playing) play(); }
       else load(idx - 1, true);
     });
-    fans.forEach((img) => {
-      img.tabIndex = 0; img.setAttribute("role", "button"); img.style.cursor = "pointer";
-      const go = () => load(+img.dataset.track, true);
-      img.addEventListener("click", go);
-      img.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    // Any cover (the spinning disc or the fanned sleeves) skips to the next song
+    [disc, ...fans].forEach((el) => {
+      el.tabIndex = 0; el.setAttribute("role", "button"); el.style.cursor = "pointer";
+      const go = () => load(idx + 1, true);
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
     audio.addEventListener("timeupdate", () => {
       const c = Math.min(audio.currentTime, CLIP);
