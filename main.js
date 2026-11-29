@@ -8,6 +8,7 @@
     linkedin: "",    // e.g. "https://www.linkedin.com/in/your-handle/"
     behance: "",     // e.g. "https://www.behance.net/your-handle"
     instagram: "",   // e.g. "https://www.instagram.com/your-handle/"
+    resume: "",      // e.g. a Dropbox or Google Drive link to your résumé PDF
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -18,7 +19,7 @@
   const setLink = (id, url) => {
     const el = document.getElementById(id);
     if (!el) return;
-    if (url) el.href = url;
+    if (url) { el.href = url; if (url.startsWith("http")) { el.target = "_blank"; el.rel = "noopener"; } }
     else { el.removeAttribute("target"); el.title = "Link coming soon"; }
   };
   setLink("mailLink", LINKS.email && "mailto:" + LINKS.email);
@@ -28,6 +29,7 @@
   setLink("navLinkedin", LINKS.linkedin);
   setLink("navBehance", LINKS.behance);
   setLink("navInstagram", LINKS.instagram);
+  setLink("navResume", LINKS.resume);
   if (LINKS.behance) { const c = $("#behanceCard"); c.href = LINKS.behance; c.target = "_blank"; c.rel = "noopener"; }
 
   /* ---------- Simplex noise (3D) ---------- */

@@ -308,7 +308,7 @@ a.card:hover .a-saffron { transform: scale(1.08); }
 .hint { margin-top: 18px; font: 400 15px/22px var(--body); color: #1C1B40A6; }
 
 /* ---------- Contact ---------- */
-.contact { background: var(--indigo); color: var(--paper); padding: 72px 56px 40px; display: flex; flex-direction: column; gap: 56px; overflow: clip; }
+.contact { background: var(--indigo); color: var(--paper); border-radius: 24px; padding: 72px 56px 40px; display: flex; flex-direction: column; gap: 56px; overflow: clip; }
 .contact-head { display: flex; align-items: flex-start; gap: 19px; }
 .contact h2 { font: 800 clamp(48px, 7.2vw, 104px)/1 var(--display); letter-spacing: -0.045em; }
 .cup { flex-shrink: 0; width: clamp(96px, 14vw, 200px); height: auto; aspect-ratio: 1; rotate: 21.83deg; transition: rotate .8s var(--ease-out); }
