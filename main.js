@@ -25,6 +25,9 @@
   setLink("linkedinLink", LINKS.linkedin);
   setLink("behanceLink", LINKS.behance);
   setLink("instagramLink", LINKS.instagram);
+  setLink("navLinkedin", LINKS.linkedin);
+  setLink("navBehance", LINKS.behance);
+  setLink("navInstagram", LINKS.instagram);
   if (LINKS.behance) { const c = $("#behanceCard"); c.href = LINKS.behance; c.target = "_blank"; c.rel = "noopener"; }
 
   /* ---------- Simplex noise (3D) ---------- */
@@ -240,12 +243,54 @@
 
   /* ---------- Menu ---------- */
   (() => {
-    const btn = $("#menuBtn"), nav = $("#nav");
-    const set = (open) => { btn.setAttribute("aria-expanded", open); nav.hidden = !open; if (open) nav.querySelector("a").focus(); };
-    btn.addEventListener("click", () => set(nav.hidden));
+    const btn = $("#menuBtn"), nav = $("#nav"), close = $("#navClose");
+    let timer;
+    const set = (open) => {
+      clearTimeout(timer);
+      btn.setAttribute("aria-expanded", open);
+      document.documentElement.classList.toggle("menu-open", open);
+      if (open) { nav.hidden = false; requestAnimationFrame(() => nav.classList.add("open")); close.focus(); }
+      else { nav.classList.remove("open"); timer = setTimeout(() => (nav.hidden = true), reduced ? 0 : 560); btn.focus({ preventScroll: true }); }
+    };
+    btn.addEventListener("click", () => set(true));
+    close.addEventListener("click", () => set(false));
     nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && !nav.hidden) { set(false); btn.focus(); } });
-    addEventListener("click", (e) => { if (!nav.hidden && !nav.contains(e.target) && !btn.contains(e.target)) set(false); });
+    addEventListener("keydown", (e) => {
+      if (nav.hidden) return;
+      if (e.key === "Escape") set(false);
+      if (e.key === "Tab") { // keep focus inside the open menu
+        const f = [...nav.querySelectorAll("button, a")], first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  })();
+
+  /* ---------- Practices fall in on first scroll ---------- */
+  (() => {
+    const pills = [...document.querySelectorAll("#practices li")];
+    if (reduced) return;
+    document.documentElement.classList.add("pills-waiting");
+    let done = false;
+    const drop = () => {
+      if (done) return; done = true;
+      removeEventListener("scroll", onScroll);
+      pills.forEach((el, i) => {
+        const spin = (i % 2 ? 1 : -1) * (14 + rand(16));
+        el.animate([
+          { transform: `translateY(-110vh) rotate(${spin}deg)`, opacity: 1, easing: "cubic-bezier(.55,0,.85,.36)" },
+          { transform: "translateY(0) rotate(0deg)", opacity: 1, offset: 0.62, easing: "cubic-bezier(.2,.7,.3,1)" },
+          { transform: `translateY(-${26 + rand(14)}px) rotate(${-spin * 0.15}deg)`, opacity: 1, offset: 0.8, easing: "cubic-bezier(.6,0,.9,.5)" },
+          { transform: "translateY(0) rotate(0deg)", opacity: 1, offset: 0.92 },
+          { transform: "translateY(-4px) rotate(0deg)", opacity: 1, offset: 0.96 },
+          { transform: "none", opacity: 1 },
+        ], { duration: 1100, delay: i * 110 + rand(60), fill: "backwards" });
+      });
+      document.documentElement.classList.remove("pills-waiting");
+    };
+    const onScroll = () => { if (scrollY > 8) drop(); };
+    addEventListener("scroll", onScroll, { passive: true });
+    if (scrollY > 8 || location.hash) drop();
   })();
 
   /* ---------- Side quests shuffle ---------- */

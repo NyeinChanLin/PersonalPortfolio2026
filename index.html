@@ -29,13 +29,26 @@
   <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="menu-word">ME<br>NU</span>
 </button>
-<nav class="nav" id="nav" aria-label="Main" hidden>
-  <a href="#work">Work</a>
-  <a href="#side-quests">Side quests</a>
-  <a href="#about">About</a>
-  <a href="#music">Music</a>
-  <a class="nav-cta" href="#contact">Chat with me</a>
-</nav>
+<div class="nav" id="nav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="nav-close" id="navClose" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#side-quests">Side quests</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-foot">
+    <a href="#contact" data-close>Schedule a virtual coffee</a>
+    <a id="navLinkedin" href="#contact">LinkedIn</a>
+    <a id="navBehance" href="#contact">Behance</a>
+    <a id="navInstagram" href="#contact">Instagram</a>
+  </div>
+</div>
 
 <main class="page">
 
@@ -48,7 +61,7 @@
     </div>
   </header>
 
-  <ul class="practices" aria-label="What I do">
+  <ul class="practices" id="practices" aria-label="What I do">
     <li class="p-ink">UX research</li>
     <li class="p-saffron tilt-l">Product design</li>
     <li class="p-indigo">Design systems</li>
@@ -63,10 +76,10 @@
     </div>
 
     <div class="work-row r1">
-      <a class="card c-albilad" href="https://nyeinchanlin.github.io/lorem-ipsum-bank/" target="_blank" rel="noopener">
+      <a class="card c-albilad" href="https://www.dropbox.com/scl/fi/5wcg25yf72oxq30wd2dv8/Bank-Case-Study.pdf?rlkey=vl97qkg5zn5twqh576fniiatm&amp;st=vj1lqr59&amp;dl=0" target="_blank" rel="noopener">
         <img src="img/work-albilad.webp" alt="Bank homepage screens on dark phones" loading="lazy">
         <div class="tag">
-          <div><small class="brick">UX/UI · Strategy · EN + AR</small><h3>Bank Albilad</h3><p>A bank homepage rebuilt around what people actually come to do. Live prototype.</p></div>
+          <div><small class="brick">UX/UI · Strategy · EN + AR</small><h3>Bank Albilad</h3><p>A bank homepage rebuilt around what people actually come to do. Read the case study.</p></div>
           <span class="arrow a-brick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </a>
@@ -169,7 +182,6 @@
           <input type="range" id="seek" min="0" max="20" step="0.1" value="0" aria-label="Song position">
           <div class="times"><span id="tNow">0:00</span><span>0:20</span></div>
         </div>
-        <p class="hint">Five songs, twenty seconds each.</p>
       </div>
     </div>
     <audio id="audio" preload="none"></audio>
