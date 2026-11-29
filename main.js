@@ -323,7 +323,7 @@
       { title: "Townie", artist: "Mitski", cover: "img/cover-4-townie.webp", src: "music/04-townie.m4a" },
       { title: "Know Who You Are at Every Age", artist: "Cocteau Twins", cover: "img/cover-5-cocteau.webp", src: "music/05-know-who-you-are-at-every-age.m4a" },
     ];
-    const CLIP = 10;
+    const CLIP = 20;
     const audio = $("#audio"), music = $("#music"), stage = $("#stage"), disc = $("#disc");
     const title = $("#trackTitle"), artist = $("#trackArtist"), state = $("#nowState");
     const playBtn = $("#playBtn"), seek = $("#seek"), tNow = $("#tNow"), spot = $("#spotifyBtn");
