@@ -321,7 +321,7 @@
       { title: "When I’m Thinking About You", artist: "The Sundays", cover: "img/cover-2-sundays.webp", src: "music/02-when-im-thinking-about-you.m4a" },
       { title: "Yone Par", artist: "Maung Maung Zaw Latt", cover: "img/cover-3-yone-par.webp", src: "music/03-yone-par.m4a" },
       { title: "Townie", artist: "Mitski", cover: "img/cover-4-townie.webp", src: "music/04-townie.m4a" },
-      { title: "Iceblink Luck", artist: "Cocteau Twins", cover: "img/cover-5-cocteau.webp", src: "music/05-iceblink-luck.m4a" },
+      { title: "Know Who You Are at Every Age", artist: "Cocteau Twins", cover: "img/cover-5-cocteau.webp", src: "music/05-know-who-you-are-at-every-age.m4a" },
     ];
     const CLIP = 20;
     const audio = $("#audio"), music = $("#music"), stage = $("#stage"), disc = $("#disc");

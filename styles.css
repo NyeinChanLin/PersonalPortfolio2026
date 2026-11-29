@@ -380,7 +380,8 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .story li { gap: 12px; padding: 10px 18px 10px 10px; font-size: 15px; line-height: 21px; border-radius: 28px; }
   .story b { width: 64px; height: 36px; font-size: 13px; }
   .music { padding: 56px 16px 48px; gap: 8px; outline-width: 6px; outline-offset: -6px; }
-  .stage { width: 496px; height: 480px; scale: .66; margin: -64px -84px -96px; }
+  /* rotate(7.79deg) swings the sleeve ~18px left of centre; shift the stage back so the sleeve sits centred */
+  .stage { width: 496px; height: 480px; scale: .66; margin: -64px -84px -96px; translate: 12px 0; }
   .controls { gap: 12px; flex-wrap: wrap; margin: 24px 0 26px; }
   .contact { padding: 56px 20px 32px; gap: 40px; }
   .contact h2 { font-size: 40px; }
@@ -389,7 +390,7 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .mail { height: 56px; padding: 0 24px; font-size: 15px; }
 }
 @media (max-width: 380px) {
-  .stage { scale: .6; margin: -86px -100px -110px; }
+  .stage { scale: .6; margin: -86px -100px -110px; translate: 11px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
