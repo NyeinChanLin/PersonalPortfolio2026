@@ -338,10 +338,10 @@
       title.textContent = t.title; artist.textContent = t.artist;
       spot.href = "https://open.spotify.com/search/" + encodeURIComponent(t.title.replace("’", "'") + " " + t.artist);
       spot.setAttribute("aria-label", `Add ${t.title} to Spotify`);
-      disc.setAttribute("aria-label", `${t.title} by ${t.artist}. Skip to next song`);
+      disc.setAttribute("aria-label", `${t.title} by ${t.artist}. Play or pause`);
       others().forEach((ti, n) => {
         fans[n].src = TRACKS[ti].cover; fans[n].dataset.track = ti;
-        fans[n].alt = `${TRACKS[ti].title} by ${TRACKS[ti].artist}. Skip to next song`;
+        fans[n].alt = `${TRACKS[ti].title} by ${TRACKS[ti].artist}. Play or pause`;
       });
     };
     const swapDisc = () => {
@@ -375,10 +375,10 @@
       if (audio.currentTime > 2) { audio.currentTime = 0; if (!playing) play(); }
       else load(idx - 1, true);
     });
-    // Any cover (the spinning disc or the fanned sleeves) skips to the next song
+    // Any cover (the spinning disc or the fanned sleeves) pauses / resumes
     [disc, ...fans].forEach((el) => {
       el.tabIndex = 0; el.setAttribute("role", "button"); el.style.cursor = "pointer";
-      const go = () => load(idx + 1, true);
+      const go = () => (playing ? pause() : play());
       el.addEventListener("click", go);
       el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
