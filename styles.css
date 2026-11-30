@@ -241,8 +241,9 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   padding: 96px 48px 72px; display: flex; flex-direction: column; gap: 40px; overflow: clip;
 }
 .music h2 { font: 600 clamp(36px, 3.6vw, 52px)/1.1 var(--display); letter-spacing: -0.02em; }
-.music-head { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: center; }
-.music-head p { justify-self: end; max-width: 46ch; font: 700 20px/26px var(--body); letter-spacing: -0.01em; text-wrap: balance; }
+/* heading and intro share one edge; the intro fits on a single line wherever there is room */
+.music-head { display: flex; flex-direction: column; gap: 12px; }
+.music-head p { font: 600 20px/28px var(--body); letter-spacing: -0.01em; text-wrap: balance; }
 .player { display: flex; align-items: center; justify-content: center; gap: 48px; }
 .stage { position: relative; flex-shrink: 0; width: 496px; height: 480px; rotate: 7.79deg; }
 .fan {
@@ -329,8 +330,7 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .about { flex-direction: column; }
   /* the sleeve is centred once the player stacks, so everything around it is too */
   .music h2, .deck { text-align: center; }
-  .music-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .music-head p { justify-self: center; }
+  .music-head { text-align: center; }
   .deck { align-self: center; }
   .now, .controls { justify-content: center; }
   .times { text-align: left; }
