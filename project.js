@@ -2,34 +2,9 @@
 (() => {
   "use strict";
 
-  // Fill these in to switch on the contact buttons and the Behance card.
-  const LINKS = {
-    email: "",       // e.g. "hello@example.com"
-    linkedin: "",    // e.g. "https://www.linkedin.com/in/your-handle/"
-    behance: "",     // e.g. "https://www.behance.net/your-handle"
-    instagram: "",   // e.g. "https://www.instagram.com/your-handle/"
-    resume: "",      // e.g. a Dropbox or Google Drive link to your résumé PDF
-  };
-
   const $ = (s, r = document) => r.querySelector(s);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const rand = (a = 1) => Math.random() * a;
-
-  /* ---------- Links ---------- */
-  const setLink = (id, url) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (url) { el.href = url; if (url.startsWith("http")) { el.target = "_blank"; el.rel = "noopener"; } }
-    else { el.removeAttribute("target"); el.title = "Link coming soon"; }
-  };
-  setLink("mailLink", LINKS.email && "mailto:" + LINKS.email);
-  setLink("linkedinLink", LINKS.linkedin);
-  setLink("behanceLink", LINKS.behance);
-  setLink("instagramLink", LINKS.instagram);
-  setLink("navLinkedin", LINKS.linkedin);
-  setLink("navBehance", LINKS.behance);
-  setLink("navInstagram", LINKS.instagram);
-  setLink("navResume", LINKS.resume);
 
   /* ---------- Menu ---------- */
   (() => {

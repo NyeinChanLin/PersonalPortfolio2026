@@ -22,7 +22,7 @@ body.case.z { background: var(--paper); color: var(--ink); }
 .z-band h1 { margin: 0; font: 800 clamp(64px, 9vw, 136px)/.95 var(--display); letter-spacing: -0.04em; }
 .case .z-band p { max-width: 58ch; font: 500 21px/33px var(--body); text-wrap: pretty; }
 .z-band p + p { margin-top: 18px; color: var(--muted); }
-.z-facts { margin: 44px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.z-facts { margin: 44px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .z-facts dt { font: 700 13px/18px var(--label); color: var(--accent); }
 .z-facts dd { margin: 6px 0 0; font: 400 16px/24px var(--body); }
 

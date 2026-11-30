@@ -165,14 +165,14 @@ body.intro-on .menu-btn { opacity: 0; }
 .work-row { display: flex; gap: var(--gap); }
 .card { position: relative; overflow: clip; border-radius: 24px; min-width: 0; display: block; }
 .r1 .card { height: 620px; } .r2 .card { height: 520px; }
-.c-albilad { flex: 928; background: #28201C; }
+.c-bank { flex: 928; background: #28201C; }
 .c-taka { flex: 464; background: #5459D4; } /* same blue as the artwork, so its edges disappear */
 .c-aurum { flex: 832; background: #3A0F1C; }
 .c-zego { flex: 560; }
 /* Image cards stack the artwork above the label, so the label can never cover or crop it */
 article.card:has(> img), a.card:has(> img) { display: flex; flex-direction: column; }
 .card > img { position: relative; flex: 1 1 0; width: 100%; max-width: none; height: auto; min-height: 0; object-fit: contain; transition: transform .8s var(--ease-out); }
-.c-albilad > img { padding: 20px 12px 12px; }
+.c-bank > img { padding: 20px 12px 12px; }
 .c-aurum > img { padding: 12px 0 0; }
 /* the 1.55% corrects the wordmark sitting left of centre inside the artwork */
 .c-taka > img { translate: 1.55% 0; }
@@ -393,9 +393,9 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .tag p { font-size: 15px; line-height: 21px; }
   .arrow { width: 48px; height: 48px; }
   /* wide screenshots: the card hugs them, leaving no empty band */
-  .r1 .c-albilad, .r2 .c-aurum { height: auto; }
-  .c-albilad > img, .c-aurum > img { flex: none; height: auto; }
-  .c-albilad > img { padding: 20px 6px 16px; }
+  .r1 .c-bank, .r2 .c-aurum { height: auto; }
+  .c-bank > img, .c-aurum > img { flex: none; height: auto; }
+  .c-bank > img { padding: 20px 6px 16px; }
   .c-aurum > img { padding: 16px 0 12px; }
   .c-dash, .c-behance { padding: 32px 28px; }
   .c-behance { border-radius: 120px 32px 32px 32px; padding-top: 56px; }

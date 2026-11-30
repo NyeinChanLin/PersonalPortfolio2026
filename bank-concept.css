@@ -1,0 +1,54 @@
+/* ---------- Banking proof of concept: the Zego showcase, in the concept's own materials ---------- */
+.t-bank { --bg: #2A1F1B; --deep: #1D1512; --muted: #DDCFC0; --accent: #E9B75A; }
+.bk .z-hero { background: #8A7660; }
+.bk .z-hero img { object-position: 50% 62%; }
+.bk .z-hero figcaption { justify-content: flex-start; padding-top: 11svh; background: linear-gradient(#1D1512B3, #1D151200 62%); }
+.bk .z-hero figcaption span.ar { font: 600 clamp(30px, 5.6vw, 84px)/1.25 "Markazi Text", serif; text-shadow: 0 2px 16px #1D1512B3; }
+.bk .z-hero figcaption span.en { font: 600 clamp(24px, 4vw, 60px)/1.2 "Markazi Text", serif; text-shadow: 0 2px 12px #1D1512B3; }
+.bk .z-band h1 { font-size: clamp(52px, 6.4vw, 96px); }
+.case .z-band .poc { display: inline-block; margin-top: 24px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #231C19; font: 700 14px/18px var(--label); }
+.case .z-band p.note { margin-top: 32px; font: 400 14px/22px var(--body); color: var(--muted); }
+.tile.site { background: #FBF8F2; }
+.tile.night { background: #2A1F1B; }
+.bk .tile.site { border: 1px solid #1C1B401F; }
+.bk .browser { background: #CF202E; }
+
+.tones { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.tones li { display: flex; flex-direction: column; justify-content: flex-end; height: 300px; padding: 18px; border-radius: 20px; background: var(--c); color: var(--on); border: 1px solid #1C1B401F; }
+.tones div { display: flex; flex-direction: column; gap: 4px; }
+.tones b { font: 700 15px/20px var(--display); letter-spacing: -0.02em; }
+.tones span { font: 400 14px/19px var(--body); }
+.tones code { margin-top: 8px; font: 500 12px/16px "Azeret Mono", ui-monospace, monospace; }
+
+.faces { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; }
+.faces li { display: flex; flex-direction: column; gap: 6px; padding: 36px; border-radius: 20px; background: #FBF8F2; color: #231C19; border: 1px solid #1C1B401F; }
+.faces .aa { margin-bottom: 18px; font-size: clamp(56px, 7vw, 104px); line-height: 1.15; }
+.faces .aa i { font-style: normal; color: #CF202E; margin-left: .25em; }
+.faces b { font: 700 18px/24px var(--display); letter-spacing: -0.02em; }
+.faces li > span:last-child { font: 400 16px/23px var(--body); }
+.face-1 .aa { font-family: "Markazi Text", serif; font-weight: 600; }
+.face-2 .aa { font-family: "Vazirmatn", sans-serif; font-weight: 700; }
+.face-3 .aa { font-family: "Familjen Grotesk", sans-serif; font-weight: 600; }
+.face-4 .aa { font-family: "Azeret Mono", monospace; font-weight: 500; }
+
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: clamp(16px, 4vw, 56px); border-radius: 20px; background: #E8E3CE; }
+.phones figure { width: 100%; max-width: 320px; margin: 0 auto; padding: 8px; border-radius: 42px; background: #15100D; }
+.phones img { width: 100%; height: auto; border-radius: 34px; }
+
+.z .next.t-bank, .next.t-bank { --accent: #E9B75A; }
+
+@media (max-width: 1100px) { .tones { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tones li { height: 220px; } }
+@media (max-width: 680px) {
+  .bk .z-hero { background: var(--paper); }
+  .bk .z-hero img { aspect-ratio: 4 / 3.2; }
+  .bk .z-hero figcaption { padding-top: 20px; }
+  .tones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tones li { height: 170px; padding: 14px; border-radius: 14px; }
+  .tones li:last-child { grid-column: 1 / -1; height: 120px; }
+  .faces { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .faces li { padding: 24px; border-radius: 14px; }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; border-radius: 14px; }
+  .phones figure { padding: 5px; border-radius: 26px; }
+  .phones figure:last-child { grid-column: 1 / -1; max-width: 62%; }
+  .phones img { border-radius: 21px; }
+}
