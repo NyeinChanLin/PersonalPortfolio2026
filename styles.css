@@ -206,6 +206,8 @@ a.card:hover .a-saffron { transform: scale(1.08); }
 .c-dash > div { display: flex; flex-direction: column; gap: 12px; }
 .c-dash h3 { color: var(--indigo); font: 800 clamp(72px, 7.2vw, 104px)/.96 var(--display); letter-spacing: -0.05em; }
 .c-dash p { max-width: 440px; font: 400 17px/26px var(--body); }
+.c-dash .dash-row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.dash-row > div { display: flex; flex-direction: column; gap: 12px; }
 .c-behance {
   flex: 1; background: var(--ink); color: var(--paper); border-radius: 200px 48px 48px 48px;
   padding: 68px 44px 44px 72px; display: flex; flex-direction: column; justify-content: space-between;
