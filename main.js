@@ -59,29 +59,33 @@
   /* ---------- Hero dithering ---------- */
   (() => {
     const cv = $("#dither"), hero = $(".hero"), ctx = cv.getContext("2d");
-    let cols, rows, cell, base = 0.42, thr = [], visible = true, last = 0;
+    let cols, rows, cell, cellH, W, H, base = 0.42, thr = [], visible = true, last = 0;
     const size = () => {
       const r = hero.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = r.width * dpr; cv.height = r.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.max(8, Math.round(r.width / 64)); cell = r.width / cols; rows = Math.ceil(r.height / cell);
+      cols = Math.max(8, Math.round(r.width / 64)); cell = r.width / cols;
+      // whole rows only: a leftover sliver row would show as a thin line along the bottom
+      W = r.width; H = r.height; rows = Math.max(1, Math.round(H / cell)); cellH = H / rows;
       base = r.width < 700 ? 0.52 : 0.42;
       thr = Array.from({ length: cols * rows }, () => rand());
       draw(performance.now());
     };
     const draw = (now) => {
       const t = now / 1000 * 0.08;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.fillStyle = "#B4492F";
+      ctx.fillStyle = "#2B2A63";
+      ctx.fillRect(0, 0, W + 1, H + 1);
+      ctx.fillStyle = "#B4492E"; // exactly --brick, the page behind
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const v = (noise3(x * 0.16, y * 0.16, t) + 1) / 2;
-        if (v > base + thr[y * cols + x] * 0.36) ctx.fillRect(Math.floor(x * cell), Math.floor(y * cell), Math.ceil(cell), Math.ceil(cell));
+        if (v > base + thr[y * cols + x] * 0.36) ctx.fillRect(Math.floor(x * cell), Math.floor(y * cellH), Math.ceil(cell) + 1, Math.ceil(cellH) + 1);
       }
     };
     const loop = (now) => {
       if (visible && now - last > 90) { draw(now); last = now; }
       requestAnimationFrame(loop);
     };
+    hero.classList.add("painted");
     new ResizeObserver(size).observe(hero);
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
     if (!reduced) requestAnimationFrame(loop);
@@ -270,10 +274,11 @@
 
   /* ---------- Sticky hero: the page holds while the pieces drop into place ----------
      Scroll position drives everything, so scrolling back up lifts the pieces out again.
-     Off when motion is reduced, or when the stage doesn't fit the screen (short laptops, small phones). */
+     Off on phones (they get the pill drop below), when motion is reduced, or when the stage doesn't fit the screen. */
   (() => {
     const pin = $("#heroPin"), hero = $(".hero"), cue = $("#heroCue");
     if (reduced || !pin) return;
+    const phone = matchMedia("(max-width: 680px)");
     const words = [...pin.querySelectorAll(".hero-title .w")];
     const oval = $(".hero-oval"), pills = [...pin.querySelectorAll("#practices li")];
 
@@ -318,7 +323,7 @@
       pin.classList.add("live"); reset();
       const hb = hero.getBoundingClientRect(), tb = $("#heroTitle").getBoundingClientRect();
       const lb = $("#logo").getBoundingClientRect(), ob = oval.getBoundingClientRect();
-      const fits = innerHeight >= 560 && ob.bottom <= hb.bottom - 8 && tb.top >= (innerWidth <= 680 ? lb.bottom + 4 : hb.top + 8);
+      const fits = !phone.matches && innerHeight >= 560 && ob.bottom <= hb.bottom - 8 && tb.top >= (innerWidth <= 680 ? lb.bottom + 4 : hb.top + 8);
       live = fits;
       if (!fits) { pin.classList.remove("live"); reset(); return; }
       // the cue waits in the empty band where the pills will land
@@ -330,6 +335,35 @@
     addEventListener("scroll", onScroll, { passive: true });
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(decide, 150); });
     if (document.fonts) document.fonts.ready.then(decide);
+  })();
+
+  /* ---------- Phones: practices fall in on first scroll ---------- */
+  (() => {
+    const pills = [...document.querySelectorAll("#practices li")];
+    if (reduced || !matchMedia("(max-width: 680px)").matches) return;
+    document.documentElement.classList.add("pills-waiting");
+    let done = false;
+    const drop = () => {
+      if (done) return; done = true;
+      removeEventListener("scroll", onScroll);
+      pills.forEach((el, i) => {
+        const spin = (i % 2 ? 1 : -1) * (14 + rand(16));
+        el.animate([
+          { transform: `translateY(-110vh) rotate(${spin}deg)`, opacity: 1, easing: "cubic-bezier(.55,0,.85,.36)" },
+          { transform: "translateY(0) rotate(0deg)", opacity: 1, offset: 0.62, easing: "cubic-bezier(.2,.7,.3,1)" },
+          { transform: `translateY(-${26 + rand(14)}px) rotate(${-spin * 0.15}deg)`, opacity: 1, offset: 0.8, easing: "cubic-bezier(.6,0,.9,.5)" },
+          { transform: "translateY(0) rotate(0deg)", opacity: 1, offset: 0.92 },
+          { transform: "translateY(-4px) rotate(0deg)", opacity: 1, offset: 0.96 },
+          { transform: "none", opacity: 1 },
+        ], { duration: 1100, delay: i * 110 + rand(60), fill: "backwards" });
+      });
+      document.documentElement.classList.remove("pills-waiting");
+    };
+    const onScroll = () => { if (scrollY > 8) drop(); };
+    addEventListener("scroll", onScroll, { passive: true });
+    // widening past the phone breakpoint must not leave the pills hidden
+    matchMedia("(max-width: 680px)").addEventListener("change", drop, { once: true });
+    if (scrollY > 8 || location.hash) drop();
   })();
 
   /* ---------- Side quests shuffle ---------- */

@@ -103,6 +103,8 @@ html.menu-open { overflow: hidden; }
 .nav-foot a:hover { text-decoration-color: var(--saffron); }
 
 .practices { position: relative; z-index: 5; }
+/* Phones: the pills wait above until the first scroll */
+html.pills-waiting .practices li { visibility: hidden; }
 
 /* ---------- Sticky hero ----------
    JS adds .live when the stage fits the viewport. The pin is taller than the screen;
@@ -133,6 +135,8 @@ html.menu-open { overflow: hidden; }
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 56px; gap: 40px;
 }
 .dither { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the canvas paints both colours, so no indigo hairline can bleed out under the brick squares at the edges */
+.hero.painted { background: transparent; }
 .logo { position: absolute; left: 16px; top: 22px; width: 132px; z-index: 2; transition: transform .4s var(--ease-out); }
 .logo:hover { transform: rotate(-6deg); }
 .logo { opacity: 0; }
@@ -177,12 +181,13 @@ body.intro-on .menu-btn { opacity: 0; }
 .card { position: relative; overflow: clip; border-radius: 24px; min-width: 0; display: block; }
 .r1 .card { height: 620px; } .r2 .card { height: 520px; }
 .c-albilad { flex: 928; background: #2A1F1B; }
-.c-taka { flex: 464; background: #5057D6; }
+.c-taka { flex: 464; background: #5459D4; } /* same blue as the artwork, so its edges disappear */
 .c-aurum { flex: 832; background: #3A0F1C; }
 .c-zego { flex: 560; background: #C75B26; }
 .card > img { position: absolute; height: auto; transition: transform .8s var(--ease-out); }
 .c-albilad > img { left: 7.8%; top: 8px; width: 95.3%; }
-.c-taka > img { left: -40px; top: -40px; width: calc(100% + 80px); }
+/* centred in the space above the label; the 1.55% corrects the wordmark sitting left of centre inside the artwork */
+.c-taka > img { left: 0; top: 0; width: 100%; height: calc(100% - 180px); object-fit: contain; translate: 1.55% 0; }
 .c-aurum > img { left: -4.4%; top: 24px; width: 108%; }
 .c-zego > img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .card:hover > img { transform: scale(1.03); }
@@ -379,9 +384,6 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .hero { min-height: 640px; padding: 120px 20px 24px; gap: 32px; justify-content: center; }
   .logo { width: 88px; left: 12px; top: 18px; }
   .hero-title { padding-top: 0; }
-  .hero-pin.live .hero { padding: 96px 20px 24px; justify-content: center; }
-  .hero-pin.live .hero-title { padding-top: 0; }
-  .hero-pin.live .practices { padding: 4px 0 0; }
   .hero-oval { border-radius: 48% / 40%; padding: 40px 32px; min-height: 0; }
   .hero-oval p { font-size: 16px; line-height: 24px; }
   .practices { padding: 16px 0; gap: 8px; }
@@ -393,7 +395,7 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .tag h3 { font-size: 28px; line-height: 32px; }
   .tag p { font-size: 15px; line-height: 21px; }
   .arrow { width: 48px; height: 48px; }
-  .c-taka > img { top: -20px; }
+  .c-taka > img { height: calc(100% - 156px); }
   .c-aurum > img { width: 190%; left: -14%; top: 16px; }
   .c-dash, .c-behance { padding: 32px 28px; }
   .c-behance { border-radius: 120px 32px 32px 32px; padding-top: 56px; }
