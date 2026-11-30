@@ -53,22 +53,29 @@
 
 <main class="page">
 
-  <header class="hero" id="top">
-    <canvas class="dither" id="dither" aria-hidden="true"></canvas>
-    <a class="logo" id="logo" href="#top" aria-label="Nyein Chan Lin, back to top"><img src="img/logo.svg" alt=""></a>
-    <h1 class="hero-title" id="heroTitle">Hi, I’m Lin.<br>I design how things <em>behave.</em></h1>
-    <div class="hero-oval">
-      <p>A product designer with a programming background. I mix behaviour research, design systems and a habit of making things: interfaces, identities, the odd 3D render and motion, to help SaaS and AI teams build products people stick with.</p>
-    </div>
-  </header>
+  <!-- The hero holds still while its pieces drop into place, then lets the page go -->
+  <div class="hero-pin" id="heroPin">
+   <div class="hero-stage">
+    <header class="hero" id="top">
+      <canvas class="dither" id="dither" aria-hidden="true"></canvas>
+      <a class="logo" id="logo" href="#top" aria-label="Nyein Chan Lin, back to top"><img src="img/logo.svg" alt=""></a>
+      <h1 class="hero-title" id="heroTitle"><span class="w0">Hi, I’m Lin.</span><br><span class="w">I</span> <span class="w">design</span> <span class="w">how</span> <span class="w">things</span> <em class="w">behave.</em></h1>
+      <div class="hero-oval">
+        <p>A product designer with a programming background. I mix behaviour research, design systems and a habit of making things: interfaces, identities, the odd 3D render and motion, to help SaaS and AI teams build products people stick with.</p>
+      </div>
+    </header>
 
-  <ul class="practices" id="practices" aria-label="What I do">
-    <li class="p-ink">UX research</li>
-    <li class="p-saffron tilt-l">Product design</li>
-    <li class="p-indigo">Design systems</li>
-    <li class="p-lav tilt-r">Branding</li>
-    <li class="p-parch">Motion &amp; 3D</li>
-  </ul>
+    <ul class="practices" id="practices" aria-label="What I do">
+      <li class="p-ink">UX research</li>
+      <li class="p-saffron tilt-l">Product design</li>
+      <li class="p-indigo">Design systems</li>
+      <li class="p-lav tilt-r">Branding</li>
+      <li class="p-parch">Motion &amp; 3D</li>
+    </ul>
+    <span class="hero-cue" id="heroCue" aria-hidden="true">Scroll to drop the pieces
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+   </div>
+  </div>
 
   <section id="work" aria-labelledby="work-title">
     <div class="work-head">
@@ -78,14 +85,14 @@
 
     <div class="work-row r1">
       <a class="card c-albilad" href="https://www.dropbox.com/scl/fi/5wcg25yf72oxq30wd2dv8/Bank-Case-Study.pdf?rlkey=vl97qkg5zn5twqh576fniiatm&amp;st=vj1lqr59&amp;dl=0" target="_blank" rel="noopener">
-        <img src="img/work-albilad.webp" alt="Bank homepage screens on dark phones" loading="lazy">
+        <img src="img/work-albilad.webp" width="1400" height="1243" alt="Bank homepage screens on dark phones">
         <div class="tag">
           <div><small class="brick">UX/UI · Strategy · EN + AR</small><h3>Bank Albilad</h3><p>A bank homepage rebuilt around what people actually come to do. Read the case study.</p></div>
           <span class="arrow a-brick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </a>
       <article class="card c-taka">
-        <img src="img/work-takataka.webp" alt="Taka Taka wordmark in white on blue" loading="lazy">
+        <img src="img/work-takataka.webp" width="1000" height="1000" alt="Taka Taka wordmark in white on blue">
         <div class="tag">
           <div><small class="indigo">UX · Product design</small><h3>Taka Taka</h3><p>Waste management for Bangkok streets that have run out of bins.</p></div>
         </div>
@@ -94,13 +101,13 @@
 
     <div class="work-row r2">
       <article class="card c-aurum">
-        <img src="img/work-aurum.webp" alt="Three banking app screens from the Aurum design system" loading="lazy">
+        <img src="img/work-aurum.webp" width="1600" height="900" alt="Three banking app screens from the Aurum design system">
         <div class="tag">
           <div><small class="brick">UI · Design system</small><h3>Aurum</h3><p>Redesigning the design system for fintech bank Monzo.</p></div>
         </div>
       </article>
       <article class="card c-zego">
-        <img src="img/work-zego.webp" alt="A phone case with the Zego brand pattern" loading="lazy">
+        <img src="img/work-zego.webp" width="1400" height="787" alt="A phone case with the Zego brand pattern">
         <div class="tag">
           <div><small class="indigo">Brand identity</small><h3>Zego</h3><p>A rebrand for a Myanmar super app.</p></div>
         </div>

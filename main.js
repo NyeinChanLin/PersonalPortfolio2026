@@ -268,31 +268,68 @@
     });
   })();
 
-  /* ---------- Practices fall in on first scroll ---------- */
+  /* ---------- Sticky hero: the page holds while the pieces drop into place ----------
+     Scroll position drives everything, so scrolling back up lifts the pieces out again.
+     Off when motion is reduced, or when the stage doesn't fit the screen (short laptops, small phones). */
   (() => {
-    const pills = [...document.querySelectorAll("#practices li")];
-    if (reduced) return;
-    document.documentElement.classList.add("pills-waiting");
-    let done = false;
-    const drop = () => {
-      if (done) return; done = true;
-      removeEventListener("scroll", onScroll);
-      pills.forEach((el, i) => {
-        const spin = (i % 2 ? 1 : -1) * (14 + rand(16));
-        el.animate([
-          { transform: `translateY(-110vh) rotate(${spin}deg)`, opacity: 1, easing: "cubic-bezier(.55,0,.85,.36)" },
-          { transform: "translateY(0) rotate(0deg)", opacity: 1, offset: 0.62, easing: "cubic-bezier(.2,.7,.3,1)" },
-          { transform: `translateY(-${26 + rand(14)}px) rotate(${-spin * 0.15}deg)`, opacity: 1, offset: 0.8, easing: "cubic-bezier(.6,0,.9,.5)" },
-          { transform: "translateY(0) rotate(0deg)", opacity: 1, offset: 0.92 },
-          { transform: "translateY(-4px) rotate(0deg)", opacity: 1, offset: 0.96 },
-          { transform: "none", opacity: 1 },
-        ], { duration: 1100, delay: i * 110 + rand(60), fill: "backwards" });
-      });
-      document.documentElement.classList.remove("pills-waiting");
+    const pin = $("#heroPin"), hero = $(".hero"), cue = $("#heroCue");
+    if (reduced || !pin) return;
+    const words = [...pin.querySelectorAll(".hero-title .w")];
+    const oval = $(".hero-oval"), pills = [...pin.querySelectorAll("#practices li")];
+
+    // [element, start, length] on a 0..1 timeline of the pinned scroll
+    const pieces = [
+      ...words.map((el, i) => ({ el, a: 0.02 + i * 0.055, len: 0.2 })),
+      { el: oval, a: 0.3, len: 0.24 },
+      ...pills.map((el, i) => ({ el, a: 0.48 + i * 0.075, len: 0.2 })),
+    ];
+    pieces.forEach((p, i) => { p.spin = (i % 2 ? 1 : -1) * (8 + rand(14)); p.el.classList.add("drop"); });
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    // a dropped toy: falls, lands, hops twice
+    const bounce = (t) => {
+      const n = 7.5625, d = 2.75;
+      if (t < 1 / d) return n * t * t;
+      if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+      if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+      return n * (t -= 2.625 / d) * t + 0.984375;
     };
-    const onScroll = () => { if (scrollY > 8) drop(); };
+
+    let live = false, ticking = false;
+    const reset = () => pieces.forEach(({ el }) => { el.style.transform = ""; el.style.opacity = ""; });
+    const update = () => {
+      ticking = false;
+      if (!live) return;
+      const r = pin.getBoundingClientRect(), run = pin.offsetHeight - innerHeight;
+      const p = clamp(-r.top / run);
+      const fall = innerHeight * 0.95;
+      for (const pc of pieces) {
+        const t = clamp((p - pc.a) / pc.len);
+        if (t >= 1) { pc.el.style.transform = ""; pc.el.style.opacity = ""; continue; } // landed: hand back to CSS hover
+        const e = bounce(t);
+        pc.el.style.opacity = t > 0 ? 1 : 0;
+        pc.el.style.transform = `translateY(${(-(1 - e) * fall).toFixed(1)}px) rotate(${((1 - e) * pc.spin).toFixed(2)}deg)`;
+      }
+      cue.style.opacity = clamp(1 - p * 6);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+    // Pin only when the stage holds its content without clipping
+    const decide = () => {
+      pin.classList.add("live"); reset();
+      const hb = hero.getBoundingClientRect(), tb = $("#heroTitle").getBoundingClientRect();
+      const lb = $("#logo").getBoundingClientRect(), ob = oval.getBoundingClientRect();
+      const fits = innerHeight >= 560 && ob.bottom <= hb.bottom - 8 && tb.top >= (innerWidth <= 680 ? lb.bottom + 4 : hb.top + 8);
+      live = fits;
+      if (!fits) { pin.classList.remove("live"); reset(); return; }
+      // the cue waits in the empty band where the pills will land
+      const pr = $("#practices");
+      cue.style.top = (pr.offsetTop + pr.offsetHeight / 2 - cue.offsetHeight / 2) + "px";
+      update();
+    };
+    decide();
     addEventListener("scroll", onScroll, { passive: true });
-    if (scrollY > 8 || location.hash) drop();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(decide, 150); });
+    if (document.fonts) document.fonts.ready.then(decide);
   })();
 
   /* ---------- Side quests shuffle ---------- */

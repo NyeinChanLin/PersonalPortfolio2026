@@ -102,9 +102,30 @@ html.menu-open { overflow: hidden; }
 .nav-foot a { text-decoration: underline; text-decoration-color: #F3EFE055; text-underline-offset: 4px; transition: text-decoration-color .2s; }
 .nav-foot a:hover { text-decoration-color: var(--saffron); }
 
-/* Practices wait above until the first scroll */
-html.pills-waiting .practices li { visibility: hidden; }
 .practices { position: relative; z-index: 5; }
+
+/* ---------- Sticky hero ----------
+   JS adds .live when the stage fits the viewport. The pin is taller than the screen;
+   the stage sticks while the words, the oval and the practice pills drop in, then the page scrolls on. */
+.hero-pin.live { height: calc(100vh + 130vh); height: calc(100svh + 130svh); }
+.hero-pin.live .hero-stage {
+  position: sticky; top: var(--gap);
+  height: calc(100vh - 2 * var(--gap)); height: calc(100svh - 2 * var(--gap));
+  display: flex; flex-direction: column; gap: var(--gap);
+}
+.hero-pin.live .hero { flex: 1; min-height: 0; padding-top: 40px; padding-bottom: 40px; gap: 24px; }
+.hero-pin.live .hero-title { padding-top: 24px; }
+.hero-pin.live .practices { padding: 12px 0 4px; }
+.hero-title .w0, .hero-title .w { display: inline-block; }
+.hero-pin.live .drop { will-change: transform, opacity; }
+.hero-cue {
+  display: none; position: absolute; left: 50%; top: 0; translate: -50% 0; z-index: 1; white-space: nowrap;
+  align-items: center; gap: 8px; padding: 10px 16px 10px 18px; border-radius: 999px; background: var(--ink);
+  color: var(--paper); font: 700 13px/16px var(--display); letter-spacing: -0.01em;
+}
+.hero-cue svg { width: 16px; height: 16px; fill: none; stroke: var(--saffron); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s var(--ease-out) infinite; }
+@keyframes nudge { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
+.hero-pin.live .hero-cue { display: flex; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -159,7 +180,7 @@ body.intro-on .menu-btn { opacity: 0; }
 .c-taka { flex: 464; background: #5057D6; }
 .c-aurum { flex: 832; background: #3A0F1C; }
 .c-zego { flex: 560; background: #C75B26; }
-.card > img { position: absolute; transition: transform .8s var(--ease-out); }
+.card > img { position: absolute; height: auto; transition: transform .8s var(--ease-out); }
 .c-albilad > img { left: 7.8%; top: 8px; width: 95.3%; }
 .c-taka > img { left: -40px; top: -40px; width: calc(100% + 80px); }
 .c-aurum > img { left: -4.4%; top: 24px; width: 108%; }
@@ -339,6 +360,8 @@ a.card:hover .a-saffron { transform: scale(1.08); }
 }
 @media (max-width: 900px) {
   .work-row { flex-direction: column; }
+  /* In a column, the desktop flex ratios (flex: 928 etc.) set a 0 basis and squash the image cards to nothing */
+  .work-row > .card { flex: none; }
   .r1 .card, .r2 .card { height: auto; aspect-ratio: 4 / 3.6; }
   .r3 .card { height: auto; min-height: 340px; }
   .c-dash { flex-basis: auto; }
@@ -356,6 +379,9 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .hero { min-height: 640px; padding: 120px 20px 24px; gap: 32px; justify-content: center; }
   .logo { width: 88px; left: 12px; top: 18px; }
   .hero-title { padding-top: 0; }
+  .hero-pin.live .hero { padding: 96px 20px 24px; justify-content: center; }
+  .hero-pin.live .hero-title { padding-top: 0; }
+  .hero-pin.live .practices { padding: 4px 0 0; }
   .hero-oval { border-radius: 48% / 40%; padding: 40px 32px; min-height: 0; }
   .hero-oval p { font-size: 16px; line-height: 24px; }
   .practices { padding: 16px 0; gap: 8px; }
