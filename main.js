@@ -285,25 +285,6 @@
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   })();
 
-  /* ---------- Side quests shuffle ---------- */
-  (() => {
-    const wall = $("#wall"), btn = $("#shuffle");
-    btn.addEventListener("click", () => {
-      const items = [...wall.children];
-      const first = new Map(items.map((el) => [el, el.getBoundingClientRect()]));
-      const order = items.slice();
-      for (let i = order.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
-      if (order.every((el, i) => el === items[i])) order.push(order.shift());
-      order.forEach((el) => { wall.appendChild(el); el.style.setProperty("--r", (rand(16) - 8).toFixed(1) + "deg"); });
-      if (reduced) return;
-      order.forEach((el) => {
-        const a = first.get(el), b = el.getBoundingClientRect();
-        el.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: "none" }],
-          { duration: 700, easing: "cubic-bezier(.16,1,.3,1)" });
-      });
-    });
-  })();
-
   /* ---------- Music ---------- */
   (() => {
     const TRACKS = [

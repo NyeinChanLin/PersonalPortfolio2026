@@ -95,7 +95,6 @@ html.menu-open { overflow: hidden; }
 .nav.open .nav-links li:nth-child(2) a { transition-delay: .24s, 0s; }
 .nav.open .nav-links li:nth-child(3) a { transition-delay: .30s, 0s; }
 .nav.open .nav-links li:nth-child(4) a { transition-delay: .36s, 0s; }
-.nav.open .nav-links li:nth-child(5) a { transition-delay: .42s, 0s; }
 .nav-links a:hover, .nav-links a:focus-visible { color: var(--saffron); }
 .nav-foot { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 17px/24px var(--body); opacity: 0; transition: opacity .4s .45s; }
 .nav.open .nav-foot { opacity: 1; }
@@ -216,31 +215,6 @@ a.card:hover .a-saffron { transform: scale(1.08); }
 .c-behance .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .c-behance p { max-width: 300px; font: 400 17px/26px var(--body); }
 
-/* ---------- Side quests ---------- */
-.quests { background: var(--saffron); border-radius: 24px; padding: 96px 48px 112px; display: flex; flex-direction: column; gap: 56px; }
-.quests-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
-.quests-head h2 { color: var(--indigo); font: 800 clamp(52px, 6.1vw, 88px)/1.12 var(--display); letter-spacing: -0.04em; }
-.quests-head p { margin-top: 16px; font: 400 18px/28px var(--label); letter-spacing: -0.01em; }
-.shuffle {
-  flex-shrink: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px;
-  background: var(--indigo); color: var(--paper); font: 600 16px/20px var(--body); transition: transform .3s var(--ease-out);
-}
-.shuffle svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease-out); }
-.shuffle:hover svg { transform: rotate(180deg); }
-.shuffle:active { transform: scale(.96); }
-.wall { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; }
-.polaroid {
-  position: relative; flex: 0 1 236px; min-width: 0; padding: 10px 10px 14px; background: var(--paper);
-  box-shadow: 0 16px 30px #3C320038; rotate: var(--r); display: flex; flex-direction: column; gap: 10px;
-  transition: rotate .6s var(--ease-out), translate .6s var(--ease-out), box-shadow .4s;
-}
-.polaroid::before {
-  content: ""; position: absolute; left: 33%; top: -12px; width: 80px; height: 26px; background: var(--tc); rotate: var(--tr);
-}
-.polaroid img { width: 100%; aspect-ratio: 216 / 270; object-fit: cover; }
-.polaroid span { font: 600 13px/16px var(--body); }
-.polaroid:hover { rotate: 0deg; translate: 0 -8px; box-shadow: 0 24px 40px #3C320050; z-index: 1; }
-
 /* ---------- About ---------- */
 .about { display: flex; gap: var(--gap); }
 .story { flex: 1; background: var(--parchment); border-radius: 48px; padding: 48px; display: flex; flex-direction: column; gap: 32px; }
@@ -267,6 +241,8 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   padding: 96px 48px 72px; display: flex; flex-direction: column; gap: 40px; overflow: clip;
 }
 .music h2 { font: 600 clamp(36px, 3.6vw, 52px)/1.1 var(--display); letter-spacing: -0.02em; }
+.music-head { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: center; }
+.music-head p { justify-self: end; max-width: 46ch; font: 700 20px/26px var(--body); letter-spacing: -0.01em; text-wrap: balance; }
 .player { display: flex; align-items: center; justify-content: center; gap: 48px; }
 .stage { position: relative; flex-shrink: 0; width: 496px; height: 480px; rotate: 7.79deg; }
 .fan {
@@ -351,11 +327,10 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .player { flex-direction: column; gap: 24px; }
   .deck { width: 100%; max-width: 620px; }
   .about { flex-direction: column; }
-  /* three over two, never four with one stranded */
-  .wall { flex-wrap: wrap; justify-content: center; gap: 32px 24px; width: 100%; max-width: 724px; align-self: center; }
-  .polaroid { flex: 0 0 calc((100% - 48px) / 3); }
   /* the sleeve is centred once the player stacks, so everything around it is too */
   .music h2, .deck { text-align: center; }
+  .music-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .music-head p { justify-self: center; }
   .deck { align-self: center; }
   .now, .controls { justify-content: center; }
   .times { text-align: left; }
@@ -368,7 +343,6 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .r3 .card { height: auto; min-height: 340px; }
   .c-dash { flex-basis: auto; }
   .work-head { flex-direction: column; align-items: flex-start; padding: 40px 8px 24px; gap: 24px; }
-  .quests-head { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 680px) {
   :root { --gap: 12px; }
@@ -399,14 +373,10 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .c-aurum > img { padding: 16px 0 12px; }
   .c-dash, .c-behance { padding: 32px 28px; }
   .c-behance { border-radius: 120px 32px 32px 32px; padding-top: 56px; }
-  .quests { padding: 56px 20px 64px; gap: 40px; }
-  .quests-head p { font-size: 16px; line-height: 24px; }
-  .wall { gap: 28px 16px; padding: 0 4px; }
-  .polaroid { flex: 0 0 calc(50% - 8px); padding: 8px 8px 10px; gap: 8px; }
-  .polaroid::before { width: 56px; height: 20px; top: -9px; }
   .story, .quotes figure { padding: 28px 24px; border-radius: 32px; }
   .story li { gap: 12px; padding: 10px 18px 10px 10px; font-size: 15px; line-height: 21px; border-radius: 28px; }
   .story b { width: 64px; height: 36px; font-size: 13px; }
+  .music-head p { font-size: 16px; line-height: 23px; }
   .music { padding: 56px 16px 48px; gap: 8px; outline-width: 6px; outline-offset: -6px; }
   /* rotate(7.79deg) swings the sleeve ~18px left of centre; shift the stage back so the sleeve sits centred */
   .stage { width: 496px; height: 480px; scale: .66; margin: -64px -84px -96px; translate: 12px 0; }
