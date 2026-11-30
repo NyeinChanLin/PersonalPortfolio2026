@@ -272,14 +272,10 @@
     });
   })();
 
-  /* ---------- Practices: drop in, then (on wide screens) stick to the top ----------
+  /* ---------- Practices drop in ----------
      Wide screens: they fall by themselves once the intro is over. Phones: on the first scroll. */
   (() => {
-    const bar = $("#practices"), pills = [...bar.children];
-    const mark = () => bar.classList.toggle("stuck", scrollY > 0 && bar.getBoundingClientRect().top <= 0.5);
-    addEventListener("scroll", mark, { passive: true });
-    addEventListener("resize", mark);
-    mark();
+    const pills = [...document.querySelectorAll("#practices li")];
     if (reduced) return;
 
     const phone = matchMedia("(max-width: 680px)");
