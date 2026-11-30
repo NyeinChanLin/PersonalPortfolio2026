@@ -152,13 +152,13 @@ body.intro-on .menu-btn { opacity: 0; }
   position: relative; width: min(884px, 100%); min-height: 238px; display: grid; place-items: center; padding: 48px 120px;
   border-radius: 50%; background: var(--indigo); border: 2px solid var(--parchment);
 }
-.hero-oval p { max-width: 640px; text-align: center; color: var(--paper); font: 400 20px/30px var(--body); letter-spacing: -0.01em; }
+.hero-oval p { text-wrap: pretty; max-width: 640px; text-align: center; color: var(--paper); font: 400 20px/30px var(--body); letter-spacing: -0.01em; }
 
 /* ---------- Practices ---------- */
-.practices { display: flex; flex-wrap: nowrap; gap: 12px; padding: 32px 0; }
+.practices { display: flex; flex-wrap: nowrap; justify-content: center; gap: 12px; padding: 32px 0; }
 .practices li {
-  display: flex; align-items: center; height: 78px; padding: 0 27px; border-radius: 999px;
-  font: 700 min(28px, 1.9vw)/34px var(--display); letter-spacing: -0.03em; white-space: nowrap;
+  display: flex; align-items: center; height: 78px; padding: 0 clamp(18px, 1.7vw, 27px); border-radius: 999px;
+  font: 700 min(28px, 1.75vw)/34px var(--display); letter-spacing: -0.03em; white-space: nowrap;
   transition: transform .45s var(--ease-out);
 }
 .practices li:hover { transform: rotate(var(--hov, -2deg)) translateY(-3px); }
@@ -180,19 +180,23 @@ body.intro-on .menu-btn { opacity: 0; }
 .work-row { display: flex; gap: var(--gap); }
 .card { position: relative; overflow: clip; border-radius: 24px; min-width: 0; display: block; }
 .r1 .card { height: 620px; } .r2 .card { height: 520px; }
-.c-albilad { flex: 928; background: #2A1F1B; }
+.c-albilad { flex: 928; background: #28201C; }
 .c-taka { flex: 464; background: #5459D4; } /* same blue as the artwork, so its edges disappear */
 .c-aurum { flex: 832; background: #3A0F1C; }
-.c-zego { flex: 560; background: #C75B26; }
-.card > img { position: absolute; height: auto; transition: transform .8s var(--ease-out); }
-.c-albilad > img { left: 7.8%; top: 8px; width: 95.3%; }
-/* centred in the space above the label; the 1.55% corrects the wordmark sitting left of centre inside the artwork */
-.c-taka > img { left: 0; top: 0; width: 100%; height: calc(100% - 180px); object-fit: contain; translate: 1.55% 0; }
-.c-aurum > img { left: -4.4%; top: 24px; width: 108%; }
-.c-zego > img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.c-zego { flex: 560; }
+/* Image cards stack the artwork above the label, so the label can never cover or crop it */
+article.card:has(> img), a.card:has(> img) { display: flex; flex-direction: column; }
+.card > img { position: relative; flex: 1 1 0; width: 100%; max-width: none; height: auto; min-height: 0; object-fit: contain; transition: transform .8s var(--ease-out); }
+.c-albilad > img { padding: 20px 12px 12px; }
+.c-aurum > img { padding: 12px 0 0; }
+/* the 1.55% corrects the wordmark sitting left of centre inside the artwork */
+.c-taka > img { translate: 1.55% 0; }
+/* the photo fills the space and fades into the card, keeping the whole phone case clear of the label */
+.c-zego { background: #161616; }
+.c-zego > img { object-fit: cover; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
 .card:hover > img { transform: scale(1.03); }
 .tag {
-  position: absolute; left: 20px; bottom: 20px; right: 20px; max-width: 560px;
+  position: relative; flex: none; margin: 0 20px 20px; width: calc(100% - 40px);
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 24px 24px 24px 28px; border-radius: 32px; background: var(--paper);
 }
@@ -200,7 +204,7 @@ body.intro-on .menu-btn { opacity: 0; }
 .tag small { font: 700 13px/16px var(--label); letter-spacing: -0.01em; }
 .brick { color: var(--brick); } .indigo { color: var(--indigo); }
 .tag h3 { font: 800 36px/40px var(--display); letter-spacing: -0.03em; }
-.tag p { font: 400 16px/23px var(--body); letter-spacing: -0.01em; }
+.tag p { text-wrap: pretty; font: 400 16px/23px var(--body); letter-spacing: -0.01em; }
 .arrow { flex-shrink: 0; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; transition: transform .45s var(--ease-out); }
 .arrow svg { width: 24px; height: 24px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .a-brick { background: var(--brick); } .a-brick svg { stroke: #fff; }
@@ -360,8 +364,14 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .player { flex-direction: column; gap: 24px; }
   .deck { width: 100%; max-width: 620px; }
   .about { flex-direction: column; }
-  .wall { flex-wrap: wrap; justify-content: center; gap: 32px 24px; }
-  .polaroid { flex-basis: 200px; }
+  /* three over two, never four with one stranded */
+  .wall { flex-wrap: wrap; justify-content: center; gap: 32px 24px; width: 100%; max-width: 724px; align-self: center; }
+  .polaroid { flex: 0 0 calc((100% - 48px) / 3); }
+  /* the sleeve is centred once the player stacks, so everything around it is too */
+  .music h2, .deck { text-align: center; }
+  .deck { align-self: center; }
+  .now, .controls { justify-content: center; }
+  .times { text-align: left; }
 }
 @media (max-width: 900px) {
   .work-row { flex-direction: column; }
@@ -391,18 +401,21 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .p-saffron, .p-lav { border-radius: 16px !important; }
   .work-head p { font-size: 18px; line-height: 24px; padding-left: 18px; }
   .r1 .card, .r2 .card { aspect-ratio: auto; height: 520px; }
-  .tag { left: 12px; right: 12px; bottom: 12px; padding: 18px; border-radius: 24px; gap: 12px; }
+  .tag { margin: 0 12px 12px; width: calc(100% - 24px); padding: 18px; border-radius: 24px; gap: 12px; }
   .tag h3 { font-size: 28px; line-height: 32px; }
   .tag p { font-size: 15px; line-height: 21px; }
   .arrow { width: 48px; height: 48px; }
-  .c-taka > img { height: calc(100% - 156px); }
-  .c-aurum > img { width: 190%; left: -14%; top: 16px; }
+  /* wide screenshots: the card hugs them, leaving no empty band */
+  .r1 .c-albilad, .r2 .c-aurum { height: auto; }
+  .c-albilad > img, .c-aurum > img { flex: none; height: auto; }
+  .c-albilad > img { padding: 20px 6px 16px; }
+  .c-aurum > img { padding: 16px 0 12px; }
   .c-dash, .c-behance { padding: 32px 28px; }
   .c-behance { border-radius: 120px 32px 32px 32px; padding-top: 56px; }
   .quests { padding: 56px 20px 64px; gap: 40px; }
   .quests-head p { font-size: 16px; line-height: 24px; }
-  .wall { gap: 28px 16px; padding: 0; }
-  .polaroid { flex-basis: calc(50% - 8px); padding: 8px 8px 10px; gap: 8px; }
+  .wall { gap: 28px 16px; padding: 0 4px; }
+  .polaroid { flex: 0 0 calc(50% - 8px); padding: 8px 8px 10px; gap: 8px; }
   .polaroid::before { width: 56px; height: 20px; top: -9px; }
   .story, .quotes figure { padding: 28px 24px; border-radius: 32px; }
   .story li { gap: 12px; padding: 10px 18px 10px 10px; font-size: 15px; line-height: 21px; border-radius: 28px; }
@@ -415,6 +428,8 @@ a.card:hover .a-saffron { transform: scale(1.08); }
   .contact h2 { font-size: 40px; }
   .cup { width: 72px; }
   .contact-row { flex-direction: column; align-items: flex-start; }
+  .socials { align-self: stretch; flex-wrap: nowrap; gap: 6px; }
+  .socials a { flex: 1 1 auto; justify-content: center; padding: 0 8px; }
   .mail { height: 56px; padding: 0 24px; font-size: 15px; }
 }
 @media (max-width: 380px) {
