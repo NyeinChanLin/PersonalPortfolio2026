@@ -1,0 +1,103 @@
+/* ---------- Zego: a brand showcase. Pictures lead, on the portfolio's paper. ---------- */
+body.case.z { background: var(--paper); color: var(--ink); }
+.z-wrap { width: min(1320px, calc(100% - 32px)); margin-inline: auto; }
+
+.z-top { position: absolute; z-index: 5; top: 26px; left: 24px; }
+.z-top .back { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.z-top .back:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.z-hero { position: relative; margin: 0; background: #556B2F; animation: reveal 1.4s var(--ease-out) both; }
+.z-hero img { width: 100%; height: clamp(420px, 88svh, 860px); object-fit: cover; }
+/* the tagline is live text: sharp at any size, with a soft shade so it reads over the trees */
+.z-hero figcaption {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 6%;
+  text-align: center; color: #F4EEE1; background: radial-gradient(60% 42% at 50% 52%, #10180A80, #10180A00 100%);
+}
+.z-hero figcaption span:first-child { font: 800 clamp(20px, 4.6vw, 68px)/1.6 "Noto Sans Myanmar", sans-serif; text-shadow: 0 2px 16px #10180AB3; }
+.z-hero figcaption span:last-child { font: 400 clamp(15px, 2.7vw, 40px)/1.3 "Jost", var(--body); text-shadow: 0 2px 12px #10180AB3; }
+@keyframes reveal { from { clip-path: inset(0 8% 0 8%); } to { clip-path: inset(0); } }
+
+.z-band { background: var(--bg); color: var(--paper); padding: 72px 0 80px; }
+.z-band .z-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 72px; align-items: start; }
+.z-band h1 { margin: 0; font: 800 clamp(64px, 9vw, 136px)/.95 var(--display); letter-spacing: -0.04em; }
+.case .z-band p { max-width: 58ch; font: 500 21px/33px var(--body); text-wrap: pretty; }
+.z-band p + p { margin-top: 18px; color: var(--muted); }
+.z-facts { margin: 44px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.z-facts dt { font: 700 13px/18px var(--label); color: var(--accent); }
+.z-facts dd { margin: 6px 0 0; font: 400 16px/24px var(--body); }
+
+.z-body { display: flex; flex-direction: column; gap: 16px; padding-block: 16px 16px; }
+.chapter { display: grid; grid-template-columns: 5fr 7fr; gap: 16px 72px; align-items: end; padding: 104px 0 32px; }
+.case .chapter h2 { font-size: clamp(28px, 3.2vw, 44px); }
+.case .chapter p { max-width: 52ch; font: 400 19px/30px var(--body); text-wrap: pretty; }
+
+.bento { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.split-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.split-7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.split-5-7 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.tile { margin: 0; overflow: clip; border-radius: 20px; background: #E8E3CE; display: grid; align-content: center; }
+.tile img { width: 100%; height: auto; }
+/* panel colours match the artwork's own background, so crops have no visible edge */
+.tile.paper { background: #F3F5F7; }
+.tile.white { background: #fff; }
+.tile.grey { background: #BEBEBE; }
+.tile.dark { background: #2B2B2B; }
+.tile.site { background: #F1F1F1; }
+.tile.pad { padding: 3% 2%; }
+.tile.mid { padding-block: 24px; }
+.tile.hero-mark { padding: 9% 12%; }
+.tile.cover img { height: 100%; object-fit: cover; }
+.tile.fill { position: relative; background: #000; }
+.tile.fill img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 55% 50%; }
+.tile.cover { position: relative; align-content: stretch; }
+.split-7-5 > .cover { aspect-ratio: auto; }
+.tile.r45 { aspect-ratio: 4 / 5; }
+.tile.r43 { aspect-ratio: 4 / 3; }
+.tile.cover img { position: absolute; inset: 0; }
+.split-7-5:has(> .cover) > .tile, .split-5-7:has(> .cover) > .tile { height: clamp(220px, 40vw, 540px); }
+
+.browser { margin: 0; overflow: clip; border-radius: 20px; background: #F1F1F1; border: 1px solid #1C1B401F; }
+.browser .bar { display: flex; gap: 8px; padding: 14px 18px; background: #E8E3CE; }
+.browser .bar i { width: 11px; height: 11px; border-radius: 50%; background: #1C1B4040; }
+.browser img { width: 100%; height: auto; }
+
+.swatches { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0; margin: 0; }
+.swatches li { display: grid; grid-template-rows: 320px 64px 64px; overflow: clip; border-radius: 20px; }
+.swatches div { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 22px; background: var(--c); color: var(--on); }
+.swatches b { font: 700 20px/26px var(--display); letter-spacing: -0.02em; }
+.swatches span { font: 500 16px/22px var(--body); }
+.swatches code { margin-top: 10px; font: 700 13px/18px "JetBrains Mono", ui-monospace, monospace; }
+.swatches i:first-of-type { background: var(--c2); }
+.swatches i:last-of-type { background: var(--c3); }
+
+.z .z-body + .wrap { padding-top: 112px; }
+.z .next { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 900px) {
+  .z-band .z-wrap, .chapter { grid-template-columns: 1fr; }
+  .chapter { padding: 72px 0 20px; }
+  .swatches { grid-template-columns: 1fr 1fr; }
+  .swatches li { grid-template-rows: 200px 36px 36px; }
+}
+@media (max-width: 680px) {
+  .z-top { top: 22px; left: 16px; }
+  .z-hero { padding-top: 84px; background: var(--paper); }
+  .z-hero img { height: auto; aspect-ratio: 16 / 9; }
+  .z-hero figcaption { top: 84px; }
+  .z-band { padding: 48px 0 56px; }
+  .case .z-band p { font-size: 18px; line-height: 28px; }
+  .z-facts { grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+  .z-body, .bento, .swatches { gap: 10px; }
+  .split-2, .split-7-5, .split-5-7 { grid-template-columns: minmax(0, 1fr); }
+  .split-7-5:has(> .cover) > .tile, .split-5-7:has(> .cover) > .tile { height: auto; aspect-ratio: 4 / 3; }
+  .split-5-7:has(> .cover) > .tile:first-child { aspect-ratio: 3 / 4; }
+  .tile.fill { aspect-ratio: 4 / 3; }
+  .tile, .browser, .swatches li { border-radius: 14px; }
+  .tile.mid { padding-block: 12px; }
+  .swatches li { grid-template-rows: 190px 28px 28px; }
+  .swatches div { padding: 14px; }
+  .swatches b { font-size: 15px; line-height: 20px; }
+  .swatches span { font-size: 14px; line-height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .z-hero { animation: none; } }
