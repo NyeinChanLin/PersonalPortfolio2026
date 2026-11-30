@@ -103,31 +103,22 @@ html.menu-open { overflow: hidden; }
 .nav-foot a:hover { text-decoration-color: var(--saffron); }
 
 .practices { position: relative; z-index: 5; }
-/* Phones: the pills wait above until the first scroll */
+/* The pills wait out of sight until they drop in */
 html.pills-waiting .practices li { visibility: hidden; }
 
-/* ---------- Sticky hero ----------
-   JS adds .live when the stage fits the viewport. The pin is taller than the screen;
-   the stage sticks while the words, the oval and the practice pills drop in, then the page scrolls on. */
-.hero-pin.live { height: calc(100vh + 130vh); height: calc(100svh + 130svh); }
-.hero-pin.live .hero-stage {
-  position: sticky; top: var(--gap);
-  height: calc(100vh - 2 * var(--gap)); height: calc(100svh - 2 * var(--gap));
-  display: flex; flex-direction: column; gap: var(--gap);
+/* Wide screens, where the pills fit on one row: they stay at the top while the page scrolls,
+   shrinking (by transform, so nothing below jumps) to leave room for the menu button */
+@media (min-width: 1181px) {
+  html { scroll-padding-top: 96px; }
+  .practices { position: sticky; top: 0; pointer-events: none; transform-origin: 50% 0; transition: transform .45s var(--ease-out); }
+  .practices li { pointer-events: auto; }
+  .practices.stuck { transform: scale(.64); }
+  .practices.stuck li { box-shadow: 0 10px 28px #0B0A2455; }
+  /* keep the pills on the first screen, so they can be seen dropping in */
+  .page > .hero { min-height: clamp(560px, calc(100svh - 158px), 720px); padding-block: 40px; gap: 24px; }
+  .page > .hero .hero-title { padding-top: 24px; font-size: clamp(44px, min(6.4vw, 10svh), 92px); }
+  .page > .hero .hero-oval { min-height: 0; padding-block: clamp(32px, 5.4svh, 48px); }
 }
-.hero-pin.live .hero { flex: 1; min-height: 0; padding-top: 40px; padding-bottom: 40px; gap: 24px; }
-.hero-pin.live .hero-title { padding-top: 24px; }
-.hero-pin.live .practices { padding: 12px 0 4px; }
-.hero-title .w0, .hero-title .w { display: inline-block; }
-.hero-pin.live .drop { will-change: transform, opacity; }
-.hero-cue {
-  display: none; position: absolute; left: 50%; top: 0; translate: -50% 0; z-index: 1; white-space: nowrap;
-  align-items: center; gap: 8px; padding: 10px 16px 10px 18px; border-radius: 999px; background: var(--ink);
-  color: var(--paper); font: 700 13px/16px var(--display); letter-spacing: -0.01em;
-}
-.hero-cue svg { width: 16px; height: 16px; fill: none; stroke: var(--saffron); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s var(--ease-out) infinite; }
-@keyframes nudge { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
-.hero-pin.live .hero-cue { display: flex; }
 
 /* ---------- Hero ---------- */
 .hero {

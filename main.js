@@ -272,75 +272,17 @@
     });
   })();
 
-  /* ---------- Sticky hero: the page holds while the pieces drop into place ----------
-     Scroll position drives everything, so scrolling back up lifts the pieces out again.
-     Off on phones (they get the pill drop below), when motion is reduced, or when the stage doesn't fit the screen. */
+  /* ---------- Practices: drop in, then (on wide screens) stick to the top ----------
+     Wide screens: they fall by themselves once the intro is over. Phones: on the first scroll. */
   (() => {
-    const pin = $("#heroPin"), hero = $(".hero"), cue = $("#heroCue");
-    if (reduced || !pin) return;
+    const bar = $("#practices"), pills = [...bar.children];
+    const mark = () => bar.classList.toggle("stuck", scrollY > 0 && bar.getBoundingClientRect().top <= 0.5);
+    addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    mark();
+    if (reduced) return;
+
     const phone = matchMedia("(max-width: 680px)");
-    const words = [...pin.querySelectorAll(".hero-title .w")];
-    const oval = $(".hero-oval"), pills = [...pin.querySelectorAll("#practices li")];
-
-    // [element, start, length] on a 0..1 timeline of the pinned scroll
-    const pieces = [
-      ...words.map((el, i) => ({ el, a: 0.02 + i * 0.055, len: 0.2 })),
-      { el: oval, a: 0.3, len: 0.24 },
-      ...pills.map((el, i) => ({ el, a: 0.48 + i * 0.075, len: 0.2 })),
-    ];
-    pieces.forEach((p, i) => { p.spin = (i % 2 ? 1 : -1) * (8 + rand(14)); p.el.classList.add("drop"); });
-    const clamp = (v) => Math.min(1, Math.max(0, v));
-    // a dropped toy: falls, lands, hops twice
-    const bounce = (t) => {
-      const n = 7.5625, d = 2.75;
-      if (t < 1 / d) return n * t * t;
-      if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
-      if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
-      return n * (t -= 2.625 / d) * t + 0.984375;
-    };
-
-    let live = false, ticking = false;
-    const reset = () => pieces.forEach(({ el }) => { el.style.transform = ""; el.style.opacity = ""; });
-    const update = () => {
-      ticking = false;
-      if (!live) return;
-      const r = pin.getBoundingClientRect(), run = pin.offsetHeight - innerHeight;
-      const p = clamp(-r.top / run);
-      const fall = innerHeight * 0.95;
-      for (const pc of pieces) {
-        const t = clamp((p - pc.a) / pc.len);
-        if (t >= 1) { pc.el.style.transform = ""; pc.el.style.opacity = ""; continue; } // landed: hand back to CSS hover
-        const e = bounce(t);
-        pc.el.style.opacity = t > 0 ? 1 : 0;
-        pc.el.style.transform = `translateY(${(-(1 - e) * fall).toFixed(1)}px) rotate(${((1 - e) * pc.spin).toFixed(2)}deg)`;
-      }
-      cue.style.opacity = clamp(1 - p * 6);
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-
-    // Pin only when the stage holds its content without clipping
-    const decide = () => {
-      pin.classList.add("live"); reset();
-      const hb = hero.getBoundingClientRect(), tb = $("#heroTitle").getBoundingClientRect();
-      const lb = $("#logo").getBoundingClientRect(), ob = oval.getBoundingClientRect();
-      const fits = !phone.matches && innerHeight >= 560 && ob.bottom <= hb.bottom - 8 && tb.top >= (innerWidth <= 680 ? lb.bottom + 4 : hb.top + 8);
-      live = fits;
-      if (!fits) { pin.classList.remove("live"); reset(); return; }
-      // the cue waits in the empty band where the pills will land
-      const pr = $("#practices");
-      cue.style.top = (pr.offsetTop + pr.offsetHeight / 2 - cue.offsetHeight / 2) + "px";
-      update();
-    };
-    decide();
-    addEventListener("scroll", onScroll, { passive: true });
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(decide, 150); });
-    if (document.fonts) document.fonts.ready.then(decide);
-  })();
-
-  /* ---------- Phones: practices fall in on first scroll ---------- */
-  (() => {
-    const pills = [...document.querySelectorAll("#practices li")];
-    if (reduced || !matchMedia("(max-width: 680px)").matches) return;
     document.documentElement.classList.add("pills-waiting");
     let done = false;
     const drop = () => {
@@ -362,8 +304,15 @@
     const onScroll = () => { if (scrollY > 8) drop(); };
     addEventListener("scroll", onScroll, { passive: true });
     // widening past the phone breakpoint must not leave the pills hidden
-    matchMedia("(max-width: 680px)").addEventListener("change", drop, { once: true });
-    if (scrollY > 8 || location.hash) drop();
+    phone.addEventListener("change", drop, { once: true });
+    if (scrollY > 8 || location.hash) return drop();
+    if (phone.matches) return;
+
+    const afterIntro = () => setTimeout(drop, 600); // let the logo land first
+    if (!document.body.classList.contains("intro-on")) return afterIntro();
+    new MutationObserver((_, watcher) => {
+      if (!document.body.classList.contains("intro-on")) { watcher.disconnect(); afterIntro(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   })();
 
   /* ---------- Side quests shuffle ---------- */
